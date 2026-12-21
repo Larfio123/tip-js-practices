@@ -1,0 +1,51 @@
+FAIL: 01. buildUrl соединяет baseUrl и путь без двойного слеша
+Error: Не реализовано: buildUrl
+FAIL: 02. buildUrl кодирует параметры и сохраняет false и 0
+Error: Не реализовано: buildUrl
+FAIL: 03. buildUrl не изменяет входной объект query
+Error: Не реализовано: buildUrl
+FAIL: 04. createApiClient проверяет конфигурацию
+FAIL: 05. requestJson выполняет GET с Accept и signal
+Error: Не реализовано: createApiClient
+FAIL: 06. requestJson возвращает разобранный JSON успешного ответа
+Error: Не реализовано: createApiClient
+FAIL: 07. успешный ответ 204 преобразуется в null
+Error: Не реализовано: createApiClient
+FAIL: 08. JSON-ошибка 404 преобразуется в ApiError с полями контракта
+Error: Не реализовано: createApiClient
+FAIL: 09. HTTP-ошибка без JSON сохраняет приоритет статуса
+Error: Не реализовано: createApiClient
+FAIL: 10. успешный ответ с неверным Content-Type отклоняется
+Error: Не реализовано: createApiClient
+FAIL: 11. повреждённый JSON успешного ответа отклоняется
+Error: Не реализовано: createApiClient
+FAIL: 12. значение вместо Response отклоняется как неверный ответ
+Error: Не реализовано: createApiClient
+FAIL: 13. сетевая ошибка преобразуется и сохраняется как cause
+Error: Не реализовано: createApiClient
+FAIL: 14. превышение времени запроса имеет kind timeout
+Error: Не реализовано: createApiClient
+FAIL: 15. внешний AbortSignal отличает отмену от тайм-аута
+Error: Не реализовано: createApiClient
+FAIL: 16. ApiError от обработки ответа не маскируется как network
+Error: Не реализовано: createApiClient
+FAIL: 17. createTaskApi требует requestJson
+FAIL: 18. getTasks нормализует допустимые фильтры
+Error: Не реализовано: createTaskApi
+FAIL: 19. getTasks отклоняет неверные и неизвестные фильтры до запроса
+Error: Не реализовано: createTaskApi
+FAIL: 20. getTaskById проверяет id и путь
+Error: Не реализовано: createTaskApi
+FAIL: 21. getCategories возвращает проверенный массив
+Error: Не реализовано: createTaskApi
+FAIL: 22. ответы задач проверяются по схеме
+Error: Не реализовано: createTaskApi
+FAIL: 23. коллекция задач отклоняет повторяющиеся id и неверный meta.total
+Error: Не реализовано: createTaskApi
+FAIL: 24. одиночная задача и категории проверяются по схеме
+Error: Не реализовано: createTaskApi
+FAIL: 25. loadInitialData начинает два независимых запроса параллельно
+Error: Не реализовано: createTaskApi
+FAIL: 26. loadInitialData передаёт отказ одного из запросов вызывающему коду
+Error: Не реализовано: createTaskApi
+Итог клиента: успешно 0, ошибок 26.

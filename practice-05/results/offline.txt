@@ -1,0 +1,5 @@
+> tip-js-practice-05@1.0.0 client
+> node src/main.js
+
+network | Нет связи с сервером.
+Адрес API: http://127.0.0.1:5505/api

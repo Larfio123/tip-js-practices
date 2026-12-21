@@ -1,0 +1,12 @@
+> tip-js-practice-05@1.0.0 check:extra
+> node checks/extra.checks.js
+
+OK 1. Поиск с пробелом, статусом и категорией: [ 16 ]
+OK 2. Нет категории 999: 404 CATEGORY_NOT_FOUND
+OK 3. Сигнал отменён до запроса. Вызовов fetch: 0
+OK 4. Вариант 7: [ 7, 16 ] meta.total: 2
+OK 5. Кодирование: ?q=%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0+%26+%D1%82%D0%B5%D1%81%D1%82&completed=false&page=0
+OK allSettled. Задачи: [ 7, 16 ] Категории: 3
+OK allSettled. Задачи: SERVICE_UNAVAILABLE Категории: 3
+OK allSettled. Задачи: [ 7, 16 ] Категории: SERVICE_UNAVAILABLE
+OK allSettled. Задачи: SERVICE_UNAVAILABLE Категории: SERVICE_UNAVAILABLE
