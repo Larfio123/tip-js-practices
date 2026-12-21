@@ -4,8 +4,8 @@
 - Группа - ЭФБО-06-25
 - Вариант - 7
 - Версия - 1.0.0
-- [Релизный коммит](https://github.com/Larfio123/tip-js-practices/commit/v1.0.0) и [аннотированный тег v1.0.0](https://github.com/Larfio123/tip-js-practices/tree/v1.0.0/practice-14)
-- [Успешная проверка в GitHub Actions](https://github.com/Larfio123/tip-js-practices/actions/runs/50897080398) и [запуски по тегу](https://github.com/Larfio123/tip-js-practices/actions/workflows/quality.yml?query=branch%3Av1.0.0)
+- [Релизный коммит b0a541d](https://github.com/Larfio123/tip-js-practices/commit/b0a541d318839dab2e0d55a2eabba1a549e82556) и [аннотированный тег v1.0.0](https://github.com/Larfio123/tip-js-practices/tree/v1.0.0/practice-14)
+- [Успешная проверка в GitHub Actions](https://github.com/Larfio123/tip-js-practices/actions/runs/50897425513) и [запуск для тега](https://github.com/Larfio123/tip-js-practices/actions/runs/50897674504)
 - Локальная среда - Windows 11, Node.js 24.24.0, npm 11.21.3, PostgreSQL 18.7
 
 ## Итоговый результат
