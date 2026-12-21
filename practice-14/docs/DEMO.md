@@ -31,4 +31,6 @@ curl.exe -i -X PATCH $url -H "Content-Type: application/json" --data-raw '{"cate
 
 ## Запасной сценарий
 
+[Подтверждённый запуск CI](https://github.com/Larfio123/tip-js-practices/actions/runs/50897080398) зафиксировал 57 успешных тестов, один тест PostgreSQL, два здоровых контейнера и две успешные проверки smoke.
+
 При недоступности реестра используйте уже собранный образ или локальную PostgreSQL и npm start. При недоступности сети откройте результаты в [README](../README.md), затем выполните `npm test` и `node --test tests/integration/health.test.js` из установленной копии. Ожидаются 57 успешных тестов и три отдельных проверки состояния. Локальный запуск не подтверждает сборку контейнера.

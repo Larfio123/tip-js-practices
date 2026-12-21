@@ -4,6 +4,8 @@
 - Группа - ЭФБО-06-25
 - Вариант - 7
 - Версия - 1.0.0
+- [Релизный коммит](https://github.com/Larfio123/tip-js-practices/commit/v1.0.0) и [аннотированный тег v1.0.0](https://github.com/Larfio123/tip-js-practices/tree/v1.0.0/practice-14)
+- [Успешная проверка в GitHub Actions](https://github.com/Larfio123/tip-js-practices/actions/runs/50897080398) и [запуски по тегу](https://github.com/Larfio123/tip-js-practices/actions/workflows/quality.yml?query=branch%3Av1.0.0)
 - Локальная среда - Windows 11, Node.js 24.24.0, npm 11.21.3, PostgreSQL 18.7
 
 ## Итоговый результат
@@ -84,7 +86,15 @@ npm run release:check
 | Покрытие                | Строки 95,57%, функции 94,29%, ветви 90,60% при порогах 85%, 85%, 75% |
 | Отдельная PostgreSQL    | CRUD прошёл, 1 pass. После теста восстановлены 12 задач.              |
 | Smoke                   | live, ready и список задач проверены до и после остановки БД          |
-| Docker                  | На компьютере Docker отсутствует. Проверка вынесена в CI.             |
+| Docker                  | Проверено в GitHub Actions на Ubuntu с Compose 5.1.3.                 |
+
+### GitHub Actions
+
+В [первом успешном запуске](https://github.com/Larfio123/tip-js-practices/actions/runs/50897080398) для [коммита 72be4fc](https://github.com/Larfio123/tip-js-practices/commit/72be4fc5f83fec535329380efe1b67118b2f5ab0) прошли 57 тестов, отдельный CRUD и сборка образа. Показатели покрытия совпали с локальными. Оба контейнера получили статус healthy. В контейнере API проверены непривилегированный пользователь и отсутствие .env, ESLint и Prettier. Обе проверки smoke прошли. После перезапуска API сохранился изменённый статус задачи. При остановке PostgreSQL процесс отвечал на live, а ready вернул 503. После восстановления базы ready снова вернул 200.
+
+Для релиза обновлены действия checkout и setup-node. Чтобы получить точный SHA релиза в клоне репозитория, выполните `git rev-list -n 1 v1.0.0`. Рабочая конфигурация CI находится в корне репозитория, её копия включена в папку практики.
+
+### Локальный прогон
 
 Полная локальная проверка npm run release:check на новой базе tip_gate14 завершилась с кодом 0 за 6,38 с. В неё вошли проверка качества, подготовка базы, тест CRUD и проверка документов.
 
