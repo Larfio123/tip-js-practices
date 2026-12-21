@@ -1,0 +1,70 @@
+API не запущен: Не задан DATABASE_URL. Создайте .env по образцу .env.example.
+API PID 27920
+GET /api/health  200  {"data":{"status":"ok","database":"connected"}}
+GET /api/health  503  {"error":{"code":"DATABASE_UNAVAILABLE","message":"База данных временно недоступна."}}
+GET /api/health  200  {"data":{"status":"ok","database":"connected"}}
+POST /api/debug/reset  200  {"data":{"reset":true,"total":12}}
+GET /api/categories  200  [1,2,3]
+GET /api/tasks  200  [1,4,7,10,13,16,19,22,25,28,31,34]
+GET /api/tasks?completed=false&priority=high&categoryId=2&q=подг  200  [4]
+POST /api/tasks {"title":"Проверить PostgreSQL","priority":"high","categoryId":2} 201 /api/tasks/35 {"data":{"id":35,"title":"Проверить PostgreSQL","completed":false,"priority":"high","categoryId":2}}
+API PID 28072
+GET /api/tasks/35  200  {"data":{"id":35,"title":"Проверить PostgreSQL","completed":false,"priority":"high","categoryId":2}}
+PATCH /api/tasks/35 {"completed":true} 200  {"data":{"id":35,"title":"Проверить PostgreSQL","completed":true,"priority":"high","categoryId":2}}
+API PID 26536
+GET /api/tasks/35  200  {"data":{"id":35,"title":"Проверить PostgreSQL","completed":true,"priority":"high","categoryId":2}}
+DELETE /api/tasks/35  204  {}
+GET /api/tasks/35  404  {"error":{"code":"TASK_NOT_FOUND","message":"Задача не найдена.","details":{"id":35}}}
+POST /api/tasks {"title":"Тест %_\\","priority":"high","categoryId":2} 201 /api/tasks/36 {"data":{"id":36,"title":"Тест %_\\","completed":false,"priority":"high","categoryId":2}}
+GET /api/tasks?q=%25_%5C  200  [36]
+GET /api/tasks  200  [1,4,7,10,13,16,19,22,25,28,31,34,36]
+POST /api/tasks {"title":"Проверить PostgreSQL","priority":"high","categoryId":999} 400  {"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+GET /api/tasks  200  [1,4,7,10,13,16,19,22,25,28,31,34,36]
+EXPLAIN SELECT id FROM public.tasks WHERE category_id = 2;
+                                     QUERY PLAN
+------------------------------------------------------------------------------------
+ Bitmap Heap Scan on tasks  (cost=4.18..12.64 rows=4 width=4)
+   Recheck Cond: (category_id = 2)
+   ->  Bitmap Index Scan on tasks_category_id_idx  (cost=0.00..4.18 rows=4 width=0)
+         Index Cond: (category_id = 2)
+(4 rows)
+POST /api/debug/reset  200  {"data":{"reset":true,"total":12}}
+Chrome 159.0.8154.110
+4173 GET http://127.0.0.1:5505/api/tasks?q=провер 200
+5173 GET http://127.0.0.1:5505/api/tasks?q=провер 200
+5173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/tasks 200
+5173 GET http://127.0.0.1:5505/api/tasks 200
+5173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/tasks 200
+POST /api/tasks {"title":"Проверить подключение к базе","priority":"high","categoryId":2} 201 /api/tasks/35 {"id":35,"title":"Проверить подключение к базе","completed":false,"priority":"high","categoryId":2}
+5173 GET http://127.0.0.1:5505/api/tasks 200
+5173 GET http://127.0.0.1:5505/api/categories 200
+POST /api/tasks {"title":"Проверить сохранение задач","priority":"medium","categoryId":2} 201 /api/tasks/36 {"id":36,"title":"Проверить сохранение задач","completed":false,"priority":"medium","categoryId":2}
+Разница времени начала POST (мс) 0.342041015625
+PATCH /api/tasks/35 {"title":"Не сохранять","categoryId":999} 400  {"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+API PID 1484
+GET /api/tasks/35  200  {"data":{"id":35,"title":"Проверить подключение к базе","completed":false,"priority":"high","categoryId":2}}
+GET /api/tasks/36  200  {"data":{"id":36,"title":"Проверить сохранение задач","completed":false,"priority":"medium","categoryId":2}}
+GET /api/tasks  200  [1,4,7,10,13,16,19,22,25,28,31,34,35,36]
+4173 GET http://127.0.0.1:5505/api/tasks?q=провер 200
+5173 GET http://127.0.0.1:5505/api/tasks?q=провер 200
+4173 GET http://127.0.0.1:5505/api/categories 200
+5173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/categories 200
+4173 GET http://127.0.0.1:5505/api/tasks 200
+http://127.0.0.1:4173/ 14 задач, проверены обе записи
+5173 GET http://127.0.0.1:5505/api/tasks 200
+5173 GET http://127.0.0.1:5505/api/categories 200
+http://127.0.0.1:5173/ 14 задач, проверены обе записи
+SELECT id, title, completed, priority, category_id FROM public.tasks WHERE id IN (35, 36) ORDER BY id;
+ id |            title             | completed | priority | category_id
+----+------------------------------+-----------+----------+-------------
+ 35 | Проверить подключение к базе | f         | high     |           2
+ 36 | Проверить сохранение задач   | f         | medium   |           2
+(2 rows)
+POST /api/debug/reset  200  {"data":{"reset":true,"total":12}}
+GET /api/tasks  200  [1,4,7,10,13,16,19,22,25,28,31,34]

@@ -1,0 +1,3 @@
+Внутри транзакции { categories: '0', tasks: '0' }
+SQLSTATE 22012, ROLLBACK, release. Все строки совпали.
+После отката { categories: 3, tasks: 12 }
