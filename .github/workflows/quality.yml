@@ -49,6 +49,27 @@ jobs:
           docker compose ps
           docker compose exec -T api sh -ec 'test "$(id -u)" != 0 && test ! -f .env && test ! -d node_modules/eslint && test ! -d node_modules/prettier'
           npm run smoke
+      - name: Docker ps and health evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo BEGIN_PS
+          set -x
+          docker ps --filter label=com.docker.compose.project=practice-14 --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+          set +x
+          echo END_PS
+          curl -fsS -D /tmp/headers -o /tmp/body http://localhost:5505/api/health
+          rid=$(awk 'tolower($1)=="x-request-id:" {print $2}' /tmp/headers | tr -d '\r')
+          test -n "$rid"
+          jq -e '.data.status=="ok" and .data.uptimeSeconds>0 and .data.rssBytes>0' /tmp/body > /dev/null
+          echo BEGIN_HEALTH
+          echo 'GET http://localhost:5505/api/health'
+          head -1 /tmp/headers | tr -d '\r'
+          grep -i '^x-request-id:' /tmp/headers | tr -d '\r'
+          jq . /tmp/body
+          echo 'docker compose logs --no-log-prefix api | grep "$rid"'
+          docker compose logs --no-log-prefix api | grep -F "$rid" | jq .
+          echo END_HEALTH
       - name: Check CORS, persistence, shutdown and database recovery
         shell: bash
         run: |
