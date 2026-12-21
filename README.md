@@ -19,3 +19,4 @@
 | [ПР7](./practice-07/README.md) | Создание компонентного интерфейса на React | [Код](./practice-07/src/) и [результаты проверок](./practice-07/results/) |
 | [ПР8](./practice-08/README.md) | React и интеграция с HTTP API | [Код](./practice-08/src/) и [результаты проверок](./practice-08/results/) |
 | [ПР9](./practice-09/README.md) | Сервер задач на Node.js и Express | [Код](./practice-09/src/) и [проверки](./practice-09/checks/) |
+| [ПР10](./practice-10/README.md) | Изменение данных и интеграция с React | [Сервер](./practice-10/src/), [клиент](./practice-08/) и [проверки](./practice-10/checks/) |
