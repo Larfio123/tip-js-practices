@@ -1,0 +1,19 @@
+ current_database | current_user
+------------------+--------------
+ tip_tasks        | tip_app
+(1 row)
+
+ categories | tasks
+------------+-------
+          3 |    12
+(1 row)
+
+ id | completed
+----+-----------
+  4 | f
+(1 row)
+
+ last_value
+------------
+         38
+(1 row)
