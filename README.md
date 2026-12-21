@@ -23,3 +23,4 @@
 | [ПР11](./practice-11/README.md) | Проектирование и создание базы данных приложения | [SQL](./practice-11/sql/) и [результаты проверок](./practice-11/results/) |
 | [ПР12](./practice-12/README.md) | Подключение API к PostgreSQL | [Сервер](./practice-12/src/), [клиент](./practice-08/) и [результаты проверок](./practice-12/results/) |
 | [ПР13](./practice-13/README.md) | Автоматизированное тестирование и проверка качества | [Тесты](./practice-13/tests/) и [результаты](./practice-13/results/) |
+| [ПР14](./practice-14/README.md) | Подготовка релиза и итоговая демонстрация приложения | [API](./practice-14/src/), [тесты](./practice-14/tests/) и [демонстрация](./practice-14/docs/DEMO.md) |

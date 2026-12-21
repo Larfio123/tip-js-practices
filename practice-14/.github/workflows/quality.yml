@@ -1,0 +1,86 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: practice-14
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: tip_tasks_test
+          POSTGRES_USER: tip_app
+          POSTGRES_PASSWORD: tip_password
+        options: >-
+          --health-cmd "pg_isready -U tip_app -d tip_tasks_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgresql://tip_app:tip_password@127.0.0.1:5432/tip_tasks_test
+      POSTGRES_PASSWORD: pr14_ephemeral_only
+      CORS_ORIGIN: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: practice-14/package-lock.json
+      - run: npm ci
+      - run: npm run release:check
+      - run: docker build --tag tip-pr14:${{ github.sha }} .
+      - name: Start production services
+        run: |
+          docker compose version
+          docker compose up --build --wait --wait-timeout 150
+          docker compose ps
+          docker compose exec -T api sh -ec 'test "$(id -u)" != 0 && test ! -f .env && test ! -d node_modules/eslint && test ! -d node_modules/prettier'
+          npm run smoke
+      - name: Check CORS, persistence, shutdown and database recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:5505
+          ready() {
+            for i in {1..30}; do
+              if curl -fs "$base/health/ready"; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+          curl -fsS -D headers.tmp -o /dev/null -H "Origin: $CORS_ORIGIN" "$base/api/tasks"
+          grep -i "^Access-Control-Allow-Origin: $CORS_ORIGIN" headers.tmp
+          rid=$(awk 'tolower($1)=="x-request-id:" {print $2}' headers.tmp | tr -d '\r')
+          test -n "$rid"
+          docker compose logs --no-log-prefix api | grep -F "$rid"
+          body=$(curl -fsS -H 'Content-Type: application/json' -d '{"title":"Release check","priority":"high","categoryId":2}' "$base/api/tasks")
+          id=$(jq -er '.data.id' <<< "$body")
+          curl -fsS -X PATCH -H 'Content-Type: application/json' -d '{"completed":true}' "$base/api/tasks/$id" | jq -e '.data.completed'
+          docker compose restart api
+          ready
+          docker compose logs --no-log-prefix api | grep shutdown_complete
+          curl -fsS "$base/api/tasks/$id" | jq -e '.data.completed and .data.title=="Release check"'
+          curl -fsS -X DELETE "$base/api/tasks/$id"
+          docker compose stop db
+          curl -fsS "$base/health/live" | jq -e '.status=="ok"'
+          test "$(curl -sS -o unavailable.json -w '%{http_code}' "$base/health/ready")" = 503
+          jq -e '.status=="not_ready"' unavailable.json
+          docker compose start db
+          ready
+          npm run smoke
+      - name: Stop Compose
+        if: always()
+        run: docker compose down
