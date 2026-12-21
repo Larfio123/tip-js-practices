@@ -1,3 +1,4 @@
+import { searchTasks } from "./task-extra.js";
 import { demoTasks, variantTasks, variantNumber } from "./data.js";
 import {
   getTaskStats, getTaskTitles, getPendingTasks,
@@ -48,3 +49,8 @@ demonstrate(`Вариант ${variantNumber} - подготовка учебно
   ["Удаление 37", list => removeTask(list, 37)],
   ["Повторное добавление 80", list => addTask(list, 80, "Копия", "high")]
 ]);
+
+const query = " ФУНК ";
+const matches = searchTasks(demoTasks, query);
+console.log("\nПоиск по названию:", JSON.stringify(query));
+console.log("Найденные id:", matches.map(task => task.id));
