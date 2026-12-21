@@ -15,3 +15,4 @@
 | [ПР3](./practice-03/README.md) | Работа с DOM и событиями | [Код](./practice-03/src/) и [результаты проверок](./practice-03/results/) |
 | [ПР4](./practice-04/README.md) | Формы, валидация и локальное хранение данных | [Код](./practice-04/src/) и [результаты проверок](./practice-04/results/) |
 | [ПР5](./practice-05/README.md) | Асинхронные операции и получение данных с сервера | [Код](./practice-05/src/) и [результаты проверок](./practice-05/results/) |
+| [ПР6](./practice-06/README.md) | Подключение браузерного приложения к API | [Код](./practice-06/src/) и [результаты проверок](./practice-06/results/) |
