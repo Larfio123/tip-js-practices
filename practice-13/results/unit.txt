@@ -1,0 +1,42 @@
+> tip-practice-13@1.0.0 test:unit
+> node --test tests/unit/*.test.js
+
+✔ readConfig читает полную корректную конфигурацию (1.4264ms)
+✔ readConfig использует безопасные значения по умолчанию (0.213ms)
+✔ readConfig отклоняет отсутствие DATABASE_URL и строку из пробелов (1.156ms)
+✔ readConfig отклоняет порт вне диапазона и нечисловой порт (0.2586ms)
+✔ readConfig принимает только true или false для ENABLE_DEBUG_RESET (0.2516ms)
+✔ escapeLikePattern не изменяет обычный текст (1.4974ms)
+✔ SELECT без фильтров не содержит WHERE и имеет порядок (0.782ms)
+✔ SELECT нумерует все параметры в фиксированном порядке (0.3523ms)
+✔ UPDATE использует фиксированный порядок независимо от JSON (0.2708ms)
+✔ escapeLikePattern экранирует %, _ и обратную косую черту (0.1189ms)
+✔ SELECT не помещает пользовательский q в SQL-текст (0.2598ms)
+✔ UPDATE одного completed сохраняет значение false (0.1635ms)
+✔ UPDATE отклоняет пустой и неизвестный набор изменений (0.4159ms)
+✔ createPostgresStore требует объект с query (1.1837ms)
+✔ ping и список категорий возвращают строки драйвера (0.4738ms)
+✔ getTask возвращает строку или null и параметризует id (0.6085ms)
+✔ createTask оставляет completed базе и возвращает RETURNING (0.2063ms)
+✔ updateTask и deleteTask обрабатывают отсутствующую строку (0.312ms)
+✔ reset выполняет COMMIT одним client и освобождает его (0.4615ms)
+✔ reset при ошибке выполняет ROLLBACK, release и пробрасывает исходную ошибку (0.2966ms)
+✔ parsePositiveId принимает диапазон integer PostgreSQL (0.9742ms)
+✔ parsePositiveId отклоняет неоднозначные и недопустимые значения (0.1306ms)
+✔ parseFilters разбирает полный набор фильтров (0.7305ms)
+✔ parseFilters возвращает нейтральные значения без query (0.1524ms)
+✔ parseFilters отклоняет неизвестный и повторённый параметр (0.4796ms)
+✔ validateTaskInput нормализует POST без изменения исходного объекта (0.2935ms)
+✔ validateTaskInput сохраняет false при частичном обновлении (0.1261ms)
+✔ validateTaskInput отклоняет не-объект, массив и null (0.3087ms)
+✔ validateTaskInput сообщает обязательные и неизвестные поля POST (0.2518ms)
+✔ validateTaskInput отклоняет пустой PATCH и несуществующую категорию (0.2466ms)
+✔ validateTaskInput проверяет границы title, priority и тип completed (0.5396ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.2994

@@ -1,0 +1,51 @@
+node --test --test-name-pattern=Вариант 7 tests/integration/api.test.js
+
+До изменения
+✔ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (53.8965ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.8501
+
+Контрольная замена сообщения для HTTP 503
+✖ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (66.9994ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 262.4713
+✖ failing tests:
+✖ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (66.9994ms)
+  AssertionError [ERR_ASSERTION]: Обнаружена утечка в HTTP 503
+
+Контрольная замена сообщения для HTTP 500
+✖ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (52.4395ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.704
+✖ failing tests:
+✖ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (52.4395ms)
+  AssertionError [ERR_ASSERTION]: Обнаружена утечка в HTTP 500
+
+После восстановления
+✔ Вариант 7. Ответы 500 и 503 скрывают внутренние сведения PostgreSQL (57.646ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.1506
