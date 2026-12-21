@@ -1,0 +1,66 @@
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+POST /api/debug/reset 200
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+GET /api/tasks?q=xyz 200
+GET /api/categories 200
+GET /api/categories 200
+GET /api/tasks?q=провер 200
+POST /api/tasks 201 {"title":"ПРОВЕРИТЬ React API","priority":"medium","categoryId":1}
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+POST /api/tasks 201 {"title":"Двойная отправка","priority":"medium","categoryId":1}
+GET /api/categories 200
+GET /api/tasks 200
+PATCH /api/tasks/1 200 {"title":"Новая тема","priority":"medium","categoryId":1}
+GET /api/tasks 200
+GET /api/categories 200
+GET /api/tasks?completed=false 200
+GET /api/categories 200
+PATCH /api/tasks/4 200 {"completed":true}
+GET /api/tasks?completed=false 200
+GET /api/categories 200
+DELETE /api/tasks/7 204
+GET /api/tasks?completed=false 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+PATCH /api/tasks/4 200 {"title":"Изменено в форме","priority":"high","categoryId":2}
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+POST /api/tasks 201 {"title":"<img src=x onerror=alert(1)>","priority":"medium","categoryId":1}
+GET /api/tasks 200
+GET /api/categories 200
+GET /api/tasks 200
+GET /api/categories 200
+POST /api/tasks 201 {"title":"Проверить повтор GET","priority":"medium","categoryId":1}
+GET /api/tasks 200
+GET /api/tasks 200
+GET /api/categories 200
+Preview
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+POST /api/tasks 201 {"title":"ПРОВЕРИТЬ React API","priority":"medium","categoryId":1}
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+PATCH /api/tasks/35 200 {"title":"Проверить сборку","priority":"medium","categoryId":1}
+GET /api/tasks?q=провер 200
+GET /api/categories 200
+DELETE /api/tasks/35 204
+GET /api/tasks?q=провер 200
+GET /api/categories 200
