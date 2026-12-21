@@ -13,3 +13,4 @@
 | [ПР1](./practice-01/README.md) | Подготовка окружения и первые программы на JavaScript | [Код](./practice-01/js/) и [страница для запуска](./practice-01/index.html) |
 | [ПР2](./practice-02/README.md) | Функции, объекты, массивы и организация кода | [Код](./practice-02/src/) и [результаты проверок](./practice-02/results/) |
 | [ПР3](./practice-03/README.md) | Работа с DOM и событиями | [Код](./practice-03/src/) и [результаты проверок](./practice-03/results/) |
+| [ПР4](./practice-04/README.md) | Формы, валидация и локальное хранение данных | [Код](./practice-04/src/) и [результаты проверок](./practice-04/results/) |

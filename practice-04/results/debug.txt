@@ -1,0 +1,71 @@
+main.js:228
+{
+  "draft": {
+    "id": "20",
+    "title": "  Изучить localStorage  ",
+    "priority": "high"
+  },
+  "checked": {
+    "ok": true,
+    "value": {
+      "id": 20,
+      "title": "Изучить localStorage",
+      "priority": "high"
+    }
+  }
+}
+
+main.js:237
+{
+  "ok": true,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Изучить функции",
+      "completed": true,
+      "priority": "medium"
+    },
+    {
+      "id": 4,
+      "title": "Подготовить модель задач",
+      "completed": false,
+      "priority": "high"
+    },
+    {
+      "id": 7,
+      "title": "Проверить методы массивов",
+      "completed": false,
+      "priority": "low"
+    },
+    {
+      "id": 10,
+      "title": "Оформить README",
+      "completed": true,
+      "priority": "medium"
+    },
+    {
+      "id": 20,
+      "title": "Изучить localStorage",
+      "completed": false,
+      "priority": "high"
+    }
+  ]
+}
+
+main.js:244
+{"version":1,"tasks":[{"id":1,"title":"Изучить функции","completed":true,"priority":"medium"},{"id":4,"title":"Подготовить модель задач","completed":false,"priority":"high"},{"id":7,"title":"Проверить методы массивов","completed":false,"priority":"low"},{"id":10,"title":"Оформить README","completed":true,"priority":"medium"},{"id":20,"title":"Изучить localStorage","completed":false,"priority":"high"}]}
+
+main.js:228
+{
+  "draft": {
+    "id": "4",
+    "title": "Дубликат",
+    "priority": "low"
+  },
+  "checked": {
+    "ok": false,
+    "errors": {
+      "id": "Этот идентификатор уже занят."
+    }
+  }
+}

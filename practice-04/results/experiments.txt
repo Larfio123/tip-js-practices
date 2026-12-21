@@ -1,0 +1,26 @@
+[0,false,"Заполните это поле."]
+Название не должно состоять только из пробелов.
+submit.defaultPrevented: true
+typeof FormData title: string
+typeof localStorage value: string
+{
+  "value": {
+    "title": "Проверить релиз",
+    "priority": "high"
+  },
+  "serialized": "{\"title\":\"Проверить релиз\",\"priority\":\"high\"}"
+}
+string
+JSON прочитан успешно:
+{
+  "raw": "{\"title\":\"Проверить релиз\",\"priority\":\"high\"}",
+  "parsed": {
+    "title": "Проверить релиз",
+    "priority": "high"
+  }
+}
+JSON.parse завершился ошибкой:
+Expected property name or '}' in JSON at position 1 (line 1 column 2)
+{
+  "raw": "{broken-json"
+}
