@@ -21,3 +21,4 @@
 | [ПР9](./practice-09/README.md) | Сервер задач на Node.js и Express | [Код](./practice-09/src/) и [проверки](./practice-09/checks/) |
 | [ПР10](./practice-10/README.md) | Изменение данных и интеграция с React | [Сервер](./practice-10/src/), [клиент](./practice-08/) и [проверки](./practice-10/checks/) |
 | [ПР11](./practice-11/README.md) | Проектирование и создание базы данных приложения | [SQL](./practice-11/sql/) и [результаты проверок](./practice-11/results/) |
+| [ПР12](./practice-12/README.md) | Подключение API к PostgreSQL | [Сервер](./practice-12/src/), [клиент](./practice-08/) и [результаты проверок](./practice-12/results/) |
